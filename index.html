@@ -12,6 +12,74 @@
   >
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- Keep the ICLR figure layout with the markup, including when an earlier stylesheet is cached. -->
+  <style>
+    .iclr-figures {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .iclr-figures a {
+      cursor: zoom-in;
+    }
+
+    .iclr-figures img {
+      max-height: none;
+    }
+
+    .iclr-figures .iclr-results {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .iclr-results img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .iclr-results .compare-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      margin-top: 12px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      background: var(--accent-dark, #745a3d);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.4;
+      box-shadow: 0 3px 7px rgba(78, 60, 40, 0.14);
+      cursor: pointer;
+    }
+
+    .iclr-results:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 3px;
+    }
+
+    .iclr-results:is(:hover, :focus-visible) .compare-cta {
+      background: #553f29;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .iclr-results .compare-cta {
+        transition: transform 0.18s ease, background-color 0.18s ease;
+      }
+
+      .iclr-results:is(:hover, :focus-visible) .compare-cta {
+        transform: translateY(-2px);
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -279,20 +347,22 @@
                  alt="Changes in blur magnitude and orientation compared with acceleration, curves, and S-curves">
           </a>
 
-          <a class="selected-research-figure iclr-results" href="deblurring-results.webp"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Zoom in to compare deblurring results (opens in a new tab)">
-            <img src="deblurring-results.webp" width="1785" height="824"
-                 alt="MIMO-UNet+ results without augmentation, with ID-Blau, and with our method, alongside the blurry input and ground truth">
-            <span class="compare-cta">
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"
-                   fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="10" cy="10" r="7.5"/>
-                <path d="M15.5 15.5 21 21M7 10h6M10 7v6"/>
-              </svg>
-              Zoom in to compare
-            </span>
-          </a>
+          <div class="selected-research-figure">
+            <a class="iclr-results" href="deblurring-results.webp"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Zoom in to compare deblurring results (opens in a new tab)">
+              <img src="deblurring-results.webp" width="1785" height="824"
+                   alt="MIMO-UNet+ results without augmentation, with ID-Blau, and with our method, alongside the blurry input and ground truth">
+              <span class="compare-cta">
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="10" cy="10" r="7.5"/>
+                  <path d="M15.5 15.5 21 21M7 10h6M10 7v6"/>
+                </svg>
+                Zoom in to compare
+              </span>
+            </a>
+          </div>
 
         </div>
 

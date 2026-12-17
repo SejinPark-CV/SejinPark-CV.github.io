@@ -566,62 +566,6 @@ nav a:hover {
 }
 
 
-.iclr-figures {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
-
-.iclr-figures a {
-  cursor: zoom-in;
-}
-
-.iclr-figures img {
-  max-height: none;
-}
-
-.iclr-results {
-  flex-direction: column;
-  gap: 12px;
-}
-
-.compare-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 9px 17px;
-  border-radius: 999px;
-  background: var(--accent-dark);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 1.4;
-  box-shadow: 0 3px 7px rgba(78, 60, 40, 0.14);
-  cursor: pointer;
-}
-
-.iclr-results:focus-visible {
-  outline: 2px solid var(--accent-dark);
-  outline-offset: 3px;
-}
-
-.iclr-results:is(:hover, :focus-visible) .compare-cta {
-  background: #553f29;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .compare-cta {
-    transition: transform 0.18s ease, background-color 0.18s ease;
-  }
-
-  .iclr-results:is(:hover, :focus-visible) .compare-cta {
-    transform: translateY(-2px);
-  }
-}
-
-
 /* ================= UNDER REVIEW ================= */
 
 .under-review-section {
