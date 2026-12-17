@@ -566,6 +566,22 @@ nav a:hover {
 }
 
 
+.iclr-figures {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.iclr-figures a {
+  cursor: zoom-in;
+}
+
+.iclr-figures img {
+  max-height: none;
+}
+
+
 /* ================= UNDER REVIEW ================= */
 
 .under-review-section {
