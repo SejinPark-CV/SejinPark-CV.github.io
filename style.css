@@ -393,16 +393,11 @@ nav a:hover {
   text-wrap: balance;
 }
 
-.nrf-badge {
+.nrf-badge,
+.bk21-badge {
   background: #eaf6ee;
   border-color: #c5e5cf;
   color: #316c48;
-}
-
-.bk21-badge {
-  background: #fdebed;
-  border-color: #f5c8cf;
-  color: #9c3848;
 }
 
 .pub-venue {
