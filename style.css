@@ -326,9 +326,10 @@ nav a:hover {
 }
 
 .section-note {
-  color: var(--subtext);
+  color: var(--text);
   font-size: 0.66em;
-  font-weight: 500;
+  font-weight: 700;
+  white-space: nowrap;
   letter-spacing: -0.2px;
 }
 
@@ -371,7 +372,41 @@ nav a:hover {
   min-height: 26px;
 }
 
+/* Keep each badge next to its venue when the resource links wrap. */
+.pub-labels {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+
+.nrf-badge,
+.bk21-badge {
+  min-width: 0;
+  padding: 4px 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.nrf-badge {
+  background: #eaf6ee;
+  border-color: #c5e5cf;
+  color: #316c48;
+}
+
+.bk21-badge {
+  background: #fdebed;
+  border-color: #f5c8cf;
+  color: #9c3848;
+}
+
 .pub-venue {
+  flex: none;
   padding: 3px 10px;
   color: var(--accent-dark);
   background: var(--surface-soft);
@@ -498,11 +533,7 @@ nav a:hover {
 }
 
 .paper-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin-bottom: 17px;
+  margin-bottom: 14px;
 }
 
 .venue {
@@ -568,6 +599,10 @@ nav a:hover {
     font-size: 16.5px;
   }
 
+  .pub-topline {
+    row-gap: 0;
+  }
+
   .pub-topline,
   .pub-links {
     column-gap: 12px;
@@ -588,6 +623,21 @@ nav a:hover {
 }
 
 @media (max-width: 405px) {
+  .pub-labels {
+    gap: 6px;
+  }
+
+  .pub-venue {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+
+  .nrf-badge,
+  .bk21-badge {
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+
   .pub-links svg {
     display: none;
   }
@@ -595,25 +645,6 @@ nav a:hover {
   #publications .section-header h2 {
     font-size: 23px;
   }
-}
-
-
-.bk21-badge {
-  display: inline-block;
-
-  padding: 4px 9px;
-
-  background: #fdebed;
-
-  border: 1px solid #f5c8cf;
-  border-radius: 999px;
-
-  color: #9c3848;
-
-  font-size: 10.5px;
-  font-weight: 700;
-
-  white-space: nowrap;
 }
 
 
@@ -704,71 +735,88 @@ nav a:hover {
 }
 
 
-.iclr-figures {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
+/* ICLR has two figures. Use the full width for the text, then align
+   the two images by height while preserving their native proportions. */
+.paper-content.paper-content--iclr {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
 
-.iclr-figures a {
+.iclr-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 16px;
+}
+
+.iclr-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  padding: 10px;
+  background: #faf7f2;
+  border: 1px solid var(--border);
+  border-radius: 13px;
   cursor: zoom-in;
 }
 
-.iclr-figures img {
-  max-height: none;
-}
-
-.iclr-figures .iclr-results {
-  display: block;
-  width: 100%;
+.iclr-image {
+  display: flex;
+  align-items: center;
   min-width: 0;
-  text-align: center;
+  background: #fff;
+  border-radius: 5px;
 }
 
-.iclr-results img {
+.iclr-image img {
   display: block;
+  min-width: 0;
   width: 100%;
   height: auto;
+  border-radius: inherit;
 }
 
-.iclr-results .compare-cta {
-  display: inline-flex;
+.iclr-caption,
+.compare-cta {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  white-space: nowrap;
-  margin-top: 12px;
-  padding: 9px 17px;
-  border-radius: 999px;
-  background: var(--accent-dark, #745a3d);
-  color: #fff;
+}
+
+.iclr-caption {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 10px;
+  margin: 10px 3px 1px;
   font-size: 13px;
   font-weight: 650;
-  line-height: 1.4;
-  box-shadow: 0 3px 7px rgba(78, 60, 40, 0.14);
-  cursor: pointer;
+  line-height: 1.5;
 }
 
-.iclr-results:focus-visible {
-  outline: 2px solid var(--accent-dark);
-  outline-offset: 3px;
+.compare-cta {
+  gap: 5px;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.iclr-results:is(:hover, :focus-visible) .compare-cta {
-  background: #553f29;
+.iclr-figure:is(:hover, :focus-visible) {
+  border-color: var(--accent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .iclr-results .compare-cta {
-    transition: transform 0.18s ease, background-color 0.18s ease;
+.iclr-figure:is(:hover, :focus-visible) .compare-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .iclr-figures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
-  .iclr-results:is(:hover, :focus-visible) .compare-cta {
-    transform: translateY(-2px);
+  .iclr-figure {
+    padding: 8px;
   }
 }
-
 
 /* ================= UNDER REVIEW ================= */
 
@@ -877,27 +925,6 @@ nav a:hover {
 
   font-size: 10.5px;
   font-style: italic;
-}
-
-
-/* NRF Student Research Grant */
-
-.nrf-badge {
-  display: inline-block;
-
-  padding: 3px 8px;
-
-  background: #eaf6ee;
-
-  border: 1px solid #c5e5cf;
-  border-radius: 999px;
-
-  color: #316c48;
-
-  font-size: 10px;
-  font-weight: 700;
-
-  white-space: nowrap;
 }
 
 
